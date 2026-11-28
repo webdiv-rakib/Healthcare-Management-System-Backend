@@ -43,3 +43,8 @@ enum DoctorVerificationsStatus {
     APPROVED
     REJECTED
 }
+
+enum ScheduleStatus {
+    DRAFT
+    PUBLISHED
+}
