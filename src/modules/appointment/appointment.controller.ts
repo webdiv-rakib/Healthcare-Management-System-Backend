@@ -4,17 +4,18 @@ import { catchAsync } from "../../utils/catchAsync";
 import { sendResponse } from "../../utils/sendResponse";
 import { AppointmentService } from "./appointment.service";
 
-const bookAppointment = catchAsync(
-	async (req: Request, res: Response, next: NextFunction) => {
-		const result = await AppointmentService.bookAppointment();
-		sendResponse(res, {
-			statusCode: httpStatus.OK,
-			success: true,
-			message: "User profile fetched successfully",
-			data: result,
-		});
-	},
-);
+const bookAppointment = catchAsync(async (req: Request, res: Response) => {
+	const payload = req.body;
+	const user = req.user!;
+
+	const result = await AppointmentService.bookAppointment(payload, user);
+	sendResponse(res, {
+		statusCode: httpStatus.OK,
+		success: true,
+		message: "Appointment Payment Initiated Successfully",
+		data: result,
+	});
+});
 
 export const AppointmentController = {
 	bookAppointment,
