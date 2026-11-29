@@ -2,12 +2,14 @@ import { Router } from 'express';
 import { auth } from '../../middlewares/auth';
 import { Role } from '../../../generated/prisma/enums';
 import { ScheduleController } from './schedule.controller';
+import { validateRequest } from '../../middlewares/validateRequest';
+import { CreateScheduleValidationZodSchema, UpdateScheduleValidationZodSchema } from './schedule.validation';
 const router = Router();
 
 router.post(
     "/create-schedule",
     auth(Role.DOCTOR),
-    // validateRequest(CreateScheduleValidationZodSchema),
+    validateRequest(CreateScheduleValidationZodSchema),
     ScheduleController.createSchedule,
 );
 
@@ -28,7 +30,7 @@ router.get("/todays-schedule", ScheduleController.getTodaysSchedules);
 router.patch(
     "/update-schedule/:scheduleId",
     auth(Role.DOCTOR),
-    // validateRequest(UpdateScheduleValidationZodSchema),
+    validateRequest(UpdateScheduleValidationZodSchema),
     ScheduleController.updateSchedule,
 );
 
