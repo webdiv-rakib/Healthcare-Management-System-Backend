@@ -1,55 +1,58 @@
-import { Router } from 'express';
-import { auth } from '../../middlewares/auth';
-import { Role } from '../../../generated/prisma/enums';
-import { ScheduleController } from './schedule.controller';
-import { validateRequest } from '../../middlewares/validateRequest';
-import { CreateScheduleValidationZodSchema, UpdateScheduleValidationZodSchema } from './schedule.validation';
+import { Router } from "express";
+import { auth } from "../../middlewares/auth";
+import { Role } from "../../../generated/prisma/enums";
+import { ScheduleController } from "./schedule.controller";
+import { validateRequest } from "../../middlewares/validateRequest";
+import {
+	CreateScheduleValidationZodSchema,
+	UpdateScheduleValidationZodSchema,
+} from "./schedule.validation";
 const router = Router();
 
 router.post(
-    "/create-schedule",
-    auth(Role.DOCTOR),
-    validateRequest(CreateScheduleValidationZodSchema),
-    ScheduleController.createSchedule,
+	"/create-schedule",
+	auth(Role.DOCTOR),
+	validateRequest(CreateScheduleValidationZodSchema),
+	ScheduleController.createSchedule,
 );
 
 router.get(
-    "/my-schedules",
-    auth(Role.DOCTOR),
-    ScheduleController.getMySchedules,
+	"/my-schedules",
+	auth(Role.DOCTOR),
+	ScheduleController.getMySchedules,
 );
 
 router.get(
-    "/all-schedules",
-    auth(Role.ADMIN, Role.SUPER_ADMIN),
-    ScheduleController.getAllSchedules,
+	"/all-schedules",
+	auth(Role.ADMIN, Role.SUPER_ADMIN),
+	ScheduleController.getAllSchedules,
 );
 
 router.get("/todays-schedule", ScheduleController.getTodaysSchedules);
 
 router.patch(
-    "/update-schedule/:scheduleId",
-    auth(Role.DOCTOR),
-    validateRequest(UpdateScheduleValidationZodSchema),
-    ScheduleController.updateSchedule,
+	"/update-schedule/:scheduleId",
+	auth(Role.DOCTOR),
+	validateRequest(UpdateScheduleValidationZodSchema),
+	ScheduleController.updateSchedule,
 );
 
 router.patch(
-    "/publish-schedule/:scheduleId",
-    auth(Role.DOCTOR),
-    ScheduleController.publishSchedule,
+	"/publish-schedule/:scheduleId",
+	auth(Role.DOCTOR),
+	ScheduleController.publishSchedule,
 );
 
 router.get(
-    "/:scheduleId",
-    auth(Role.DOCTOR, Role.ADMIN, Role.SUPER_ADMIN),
-    ScheduleController.getScheduleById,
+	"/:scheduleId",
+	auth(Role.DOCTOR, Role.ADMIN, Role.SUPER_ADMIN),
+	ScheduleController.getScheduleById,
 );
 
 router.delete(
-    "/:scheduleId",
-    auth(Role.DOCTOR),
-    ScheduleController.deleteSchedule,
+	"/:scheduleId",
+	auth(Role.DOCTOR),
+	ScheduleController.deleteSchedule,
 );
 
-export const ScheduleRoute = router
+export const ScheduleRoute = router;
