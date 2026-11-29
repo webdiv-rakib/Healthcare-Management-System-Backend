@@ -18,6 +18,7 @@ import { DoctorRoute } from "./modules/doctor/doctor.route";
 import { ScheduleRoute } from "./modules/schedule/schedule.route";
 import { AnalyticsRoutes } from "./modules/analytics/analytics.route";
 import { PaymentRoutes } from "./modules/payment/payment.route";
+import { PrescriptionRoutes } from "./modules/prescription/prescription.route";
 
 const app: Application = express();
 // middleware
@@ -42,7 +43,8 @@ app.use("/api/v1/user", userRoutes);
 app.use("/api/v1/appointment", AppointmentRoute);
 app.use("/api/v1/doctors", DoctorRoute);
 app.use("/api/v1/schedule", ScheduleRoute);
-app.use("/api/v1/payment", PaymentRoutes)
+app.use("/api/v1/payment", PaymentRoutes);
+app.use("/api/v1/prescription", PrescriptionRoutes);
 app.use("/api/v1/analytics", AnalyticsRoutes);
 
 app.get("/test", async (req: Request, res: Response, next: NextFunction) => {
